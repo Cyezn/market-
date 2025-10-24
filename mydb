@@ -1,0 +1,21 @@
+from sqlmodel import SQLModel, create_engine, Session, Field
+import os
+
+def user(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    name: str
+    email: str
+
+database = ("sqlite:///mydb.db")
+engine = create_engine(database, echo=True)
+
+SQLModel.metadata.create_all(engine)
+
+
+with Session(engine) as session:
+    new_user = user(name="John Doe", email="efe@gmai.com")
+    session.add(new_user)
+    session.commit()
+    session.refresh(new_user)
+    session.close()
+    print (f"Added user: {new_user}")
